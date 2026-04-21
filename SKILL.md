@@ -31,6 +31,107 @@ description: >
 
 Generate a "Everything [Team] shipped in X days" calendar poster from real X data.
 
+## Choose the right mode first
+
+Before running the setup wizard, decide whether this is a **new calendar** or an
+**incremental update**.
+
+- Use **New Calendar Mode** when the product is not already represented in the
+  project data or the user explicitly asks for a new poster/PNG from scratch.
+- Use **Incremental Update Mode** when the user asks to update an existing
+  calendar, extend the date range, sync recent releases, refresh x-1.dev, or add
+  releases since the last update.
+
+Default to Incremental Update Mode if existing release data is present. Do not
+redo discovery work just because the skill can do it.
+
+## Incremental Update Mode
+
+Use this path for follow-up updates such as "sync Apr 6-Apr 20 for every
+product".
+
+### Inputs to reuse
+
+Read the existing product data first:
+
+```bash
+find ximage/web/data/releases -maxdepth 1 -name '*.ts' -print
+```
+
+For each existing product, reuse:
+
+- `teamMembers[].handle` as the canonical X account list.
+- `teamMembers[].avatar` as the canonical avatar cache.
+- `releases[].authorAvatar` for previously known author avatars.
+- `brand`, `bg`, `file`, and `logo` from the product data.
+
+Do **not** fetch avatars, logos, or rediscover team members in incremental mode
+unless a new posting handle appears in the incremental tweet data and no cached
+avatar exists for that handle.
+
+### Incremental fetch rule
+
+Fetch only the missing time window. If the user says "Apr 6-Apr 20", use:
+
+```bash
+SINCE=2026-04-06
+UNTIL=2026-04-21 # X search until is exclusive, so this includes Apr 20 UTC
+```
+
+For each existing handle, fetch post/search data into a windowed cache directory
+instead of scattering raw files in the project root:
+
+```bash
+WINDOW=".omx/release-calendar/windows/${SINCE}_${UNTIL}"
+mkdir -p "$WINDOW/raw" "$WINDOW/reports"
+
+TWITTER_BROWSER=${BROWSER:-chrome} TWITTER_PROXY=http://127.0.0.1:1082 \
+  twitter search --from "$handle" --since "$SINCE" --until "$UNTIL" \
+  -t latest --max 100 --json > "$WINDOW/raw/${handle}.search.json"
+```
+
+If X returns 429 rate limits, do not restart from scratch. Keep successful cache
+files, reduce concurrency, and retry only missing **product/official handles**
+first. Prefer `twitter user-posts <handle> --max 100 --json` as the fallback for
+key handles when `search` is rate-limited.
+
+### Filtering rule
+
+Only append release items that are new and concrete:
+
+- New product/model/platform launch.
+- New feature shipped to users.
+- Developer API/SDK/tooling release.
+- Integration, connector, marketplace, IDE, or workflow launch.
+- Meaningful availability expansion (GA, mobile, desktop, region, plan).
+- Major usage/download/customer milestone only if the product account presents
+  it as a shipping milestone.
+
+Discard opinions, replies without shipped functionality, event reminders,
+podcasts, reposts, tutorials, and engagement posts.
+
+Deduplicate by `tweetUrl` first, then by `(date, normalized text)`.
+
+### Update existing data files
+
+Append releases to the relevant `ximage/web/data/releases/<slug>.ts` file and
+update:
+
+- `subtitle` day count from first release date to latest release date.
+- `dateRange` to the new first/latest month-day span.
+- release count is derived from the array; do not store a separate count.
+
+Keep existing manually curated release labels. Do not regenerate older entries or
+overwrite existing avatar URLs.
+
+### PNG/HTML rule
+
+For the web app, the canonical source is `ximage/web/data/releases/*.ts`.
+Generating HTML/PNG posters is optional in incremental mode unless the user
+explicitly asks for refreshed poster images. If posters are generated, write them
+under a dedicated generated-output folder or the existing `ximage/` poster
+location intentionally; do not mix raw tweet caches with poster artifacts.
+
 ## What this produces
 
 A full-page PNG screenshot of an HTML calendar that shows:
