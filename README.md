@@ -50,8 +50,8 @@ Given a company name and a date range, this skill:
 | Dependency | Install |
 |-----------|---------|
 | [Claude Code](https://claude.ai/code) | Required |
-| [twitter-cli (x-cli)](https://github.com/nicholasgasior/twitter-cli) | `npm install -g twitter-cli` |
-| [agent-browser](https://github.com/anthropics/agent-browser) | Bundled with Claude Code |
+| twitter-cli (x-cli) | `npm install -g twitter-cli` |
+| agent-browser | Bundled with Claude Code |
 
 You must be **logged in to X** in a supported browser (Chrome, Firefox, Safari, Edge, or Brave).
 

@@ -51,8 +51,8 @@
 | 依赖 | 安装方式 |
 |-----|---------|
 | [Claude Code](https://claude.ai/code) | 必须 |
-| [twitter-cli (x-cli)](https://github.com/nicholasgasior/twitter-cli) | `npm install -g twitter-cli` |
-| [agent-browser](https://github.com/anthropics/agent-browser) | Claude Code 内置 |
+| twitter-cli (x-cli) | `npm install -g twitter-cli` |
+| agent-browser | Claude Code 内置 |
 
 使用前需在浏览器中**登录 X 账号**（支持 Chrome、Firefox、Safari、Edge、Brave）。
 

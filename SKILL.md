@@ -601,7 +601,7 @@ Key Gemini team accounts and their roles:
 - @demishassabis (Demis Hassabis) — DeepMind CEO; personally announces major launches
 - @GoogleAIStudio — developer platform, vibe coding, spend caps, Stitch integration
 - @nainar92 (Naina Raisinghani) — Nano Banana PM; avatar: https://pbs.twimg.com/profile_images/2022216331647758338/G6oSvlYC_normal.jpg
-- @stitchbygoogle — AI design DNA & UI generation tool; avatar: https://pbs.twimg.com/profile_images/1924895422327463936/V991NnhE_normal.jpg
+- @stitchbygoogle — AI design DNA & UI generation tool; fetch the current avatar from the live X profile when needed
 - @rustinb (Rustin Banks) — Stitch PM; avatar: https://pbs.twimg.com/profile_images/1908246167013793792/SPez5OwV_normal.jpg
 - @GeminiApp — consumer app (Lyria, Personal Intelligence, Veo)
 - No emoji in release-text labels — text only
